@@ -4,6 +4,7 @@ import Projects from './_components/Projects.astro';
 import InfoSection from './_components/InfoSection.astro';
 import ToolListCard from './_components/ToolListCard.astro';
 import NowPlayingCard from './_components/NowPlayingCard.astro';
+import ViewCount from './_components/ViewCount.astro';
 
 import Card from '@components/Card.astro';
 import Label from '@components/Label.astro';
@@ -19,7 +20,10 @@ import avatar from '@assets/avatars/me.jpeg';
 	<NowPlayingCard slot="sidebar" />
 
 	<Card id="about">
-		<Label>About</Label>
+		<div class="card-header">
+			<Label>About</Label>
+			<ViewCount />
+		</div>
 
 		<div class="about-header">
 			<img src={avatar.src} alt="daz" width="80" height="80" />
@@ -45,6 +49,13 @@ import avatar from '@assets/avatars/me.jpeg';
 </Default>
 
 <style>
+	.card-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+	}
+
 	.about-header {
 		display: flex;
 		align-items: center;

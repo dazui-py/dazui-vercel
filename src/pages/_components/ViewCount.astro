@@ -1,0 +1,80 @@
+---
+import Eye from "@icons/eye.svg";
+---
+
+<div class="views" title="profile views">
+    <Eye />
+    <span id="viewsCount">—</span>
+</div>
+
+<script>
+    const VIEWS_API = "https://fakecrime-views.api-dazviews.workers.dev";
+    const SESSION_KEY = "daz_viewed_session";
+    const LOCAL_KEY = "daz_views_local";
+    const countEl = document.getElementById("viewsCount");
+
+    function renderViews(n: number) {
+        if (!Number.isFinite(n) || !countEl) return false;
+        countEl.textContent = n.toLocaleString("en-US");
+        return true;
+    }
+
+    function localCounter() {
+        let n = parseInt(localStorage.getItem(LOCAL_KEY) || "0", 10) || 0;
+        if (!sessionStorage.getItem(SESSION_KEY)) {
+            sessionStorage.setItem(SESSION_KEY, "1");
+            n += 1;
+            localStorage.setItem(LOCAL_KEY, String(n));
+        }
+        return n;
+    }
+
+    (async function initViews() {
+        const firstVisit = !sessionStorage.getItem(SESSION_KEY);
+
+        try {
+            const res = await fetch(VIEWS_API + "/hit?page=fakecrime", {
+                method: firstVisit ? "POST" : "GET",
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+
+                if (renderViews(data.count)) {
+                    if (firstVisit) sessionStorage.setItem(SESSION_KEY, "1");
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        renderViews(localCounter());
+    })();
+
+    setInterval(async () => {
+        try {
+            const res = await fetch(VIEWS_API + "/hit?page=fakecrime");
+            if (!res.ok) return;
+
+            const data = await res.json();
+            renderViews(data.count);
+        } catch (e) {}
+    }, 30000);
+</script>
+
+<style>
+    .views {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.1px;
+        color: var(--onSurfaceAlt);
+        cursor: default;
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+</style>
