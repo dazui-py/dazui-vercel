@@ -1,0 +1,63 @@
+.light, body {
+    --primary: #be0037;
+    --inversePrimary: #ffb3b6;
+    --secondaryContainer: #ffdada;
+    --onSecondaryContainer: #40000c;
+    --background: #fffbff;
+    --onSurface: #201a1a;
+    --onSurfaceAlt: #524343;
+    --container: #f8ebea;
+    --containerLow: #fef1f0;
+
+    --star: #76592f;
+}
+
+@mixin dark {
+    --primary: #ffb3b6;
+    --inversePrimary: #be0037;
+    --secondaryContainer: #5d3f40;
+    --onSecondaryContainer: #ffdada;
+    --background: #201a1a;
+    --onSurface: #ece0df;
+    --onSurfaceAlt: #d7c1c2;
+    --container: #241e1e;
+    --containerLow: #201a1a;
+
+    --star: #e7c08d;
+}
+
+.dark { @include dark() }
+
+@media (prefers-color-scheme: dark) {
+    body {
+        @include dark()
+    }
+}
+
+.mocha {
+    --primary: #ffb3b6;
+    --inversePrimary: #be0037;
+    --secondaryContainer: #5d3f40;
+    --onSecondaryContainer: #ffdada;
+    --background: #181212;
+    --onSurface: #ece0df;
+    --onSurfaceAlt: #d7c1c2;
+    --container: #241e1e;
+    --containerLow: #201a1a;
+
+    --star: #e7c08d;
+}
+
+.latte {
+    --primary: #be0037;
+    --inversePrimary: #ffb3b6;
+    --secondaryContainer: #ffdada;
+    --onSecondaryContainer: #40000c;
+    --background: #fff8f7;
+    --onSurface: #201a1a;
+    --onSurfaceAlt: #524343;
+    --container: #f8ebea;
+    --containerLow: #fef1f0;
+
+    --star: #76592f;
+}

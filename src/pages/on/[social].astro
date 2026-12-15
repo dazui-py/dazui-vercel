@@ -1,0 +1,43 @@
+---
+import socials from "@data/socials.json";
+import type { GetStaticPaths } from "astro";
+import type { SocialAccount } from "src/types";
+
+export const getStaticPaths = (() => {
+    const keys = (socials as SocialAccount[]).flatMap((social) => { return [social.service.toLowerCase(), ...social.aliases] })
+    return keys.map( (key) => { return { params: { social: key } } });
+}) satisfies GetStaticPaths;
+
+const { social } = Astro.params
+const account: SocialAccount = socials
+    .find((account) => {
+        return account.aliases.includes(social) || social === account.service.toLowerCase()
+    })!
+---
+
+<!DOCTYPE html>
+<html data-redir-url={account.baseUrl + account.username}>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <title>Redirecting...</title>
+        <meta name="theme-color" content="#be0037"/>
+		<link rel="icon" href="/favicon.png" />
+
+		<meta name="og:type" content="profile" />
+		<meta name="og:profile:username" content={account.username} />
+		<meta name="og:profile:gender" content="female" />
+
+		<meta name="og:title" content={`daz - ${account.service}`} />
+		<meta name="og:description" content={`Follow me on ${account.service}!`} />
+		<meta name="og:url" content={account.baseUrl + account.username} />
+		<meta name="og:image" content="/favicon.png" />
+    </head>
+    <body>
+        Redirecting...
+    </body>
+</html>
+
+<script>
+    // @ts-ignore
+    window.location = document.querySelector("html")?.dataset["redirUrl"] || "about:blank"
+</script>

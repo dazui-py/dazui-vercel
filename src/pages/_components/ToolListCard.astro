@@ -1,0 +1,86 @@
+---
+import Card from "@components/Card.astro";
+import InfoChip from "@components/InfoChip.astro";
+import Label from "@components/Label.astro";
+
+import NeovimIcon from "@icons/software/neovim.svg"
+import VSCodeIcon from "@icons/software/vscode.svg"
+
+import CIcon from "@icons/languages/c.svg"
+import CppIcon from "@icons/languages/cpp.svg"
+import AsmIcon from "@icons/languages/asm.svg"
+
+import IdaIcon from "@icons/tools/ida.svg"
+import BinjaIcon from "@icons/tools/binja.svg"
+import GdbIcon from "@icons/tools/gdb.svg"
+import X64dbgIcon from "@icons/tools/x64dbg.svg"
+import CheatEngineIcon from "@icons/tools/cheatengine.svg"
+import HyperDbgIcon from "@icons/tools/hyperdbg.svg"
+---
+
+<Card class="tools-card">
+    <Label>IDEs</Label>
+    <div class="tools">
+        <InfoChip>
+            <NeovimIcon slot="icon"/> Neovim
+        </InfoChip>
+
+        <InfoChip>
+            <VSCodeIcon slot="icon"/> VSCode
+        </InfoChip>
+    </div>
+
+    <Label>Languages</Label>
+    <div class="tools">
+        <InfoChip>
+            <CIcon slot="icon"/> C
+        </InfoChip>
+
+        <InfoChip>
+            <CppIcon slot="icon"/> C++
+        </InfoChip>
+
+        <InfoChip>
+            <AsmIcon slot="icon"/> ASM
+        </InfoChip>
+    </div>
+
+    <Label>Tools</Label>
+    <div class="tools">
+        <InfoChip>
+            <IdaIcon slot="icon"/> IDA
+        </InfoChip>
+
+        <InfoChip>
+            <BinjaIcon slot="icon"/> Binary Ninja
+        </InfoChip>
+
+        <InfoChip>
+            <GdbIcon slot="icon"/> GDB
+        </InfoChip>
+
+        <InfoChip>
+            <X64dbgIcon slot="icon"/> x64dbg
+        </InfoChip>
+
+        <InfoChip>
+            <CheatEngineIcon slot="icon"/> Cheat Engine
+        </InfoChip>
+
+        <InfoChip>
+            <HyperDbgIcon slot="icon"/> HyperDBG
+        </InfoChip>
+    </div>
+</Card>
+
+<style>
+	.tools-card {
+        gap: 1em;
+    }
+
+    .tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8em;
+	}
+</style>

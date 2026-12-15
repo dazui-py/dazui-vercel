@@ -1,0 +1,14 @@
+[
+    {
+        "username": "dazui-py",
+        "service": "GitHub",
+        "baseUrl": "https://github.com/",
+        "aliases": ["gh"]
+    },
+    {
+        "username": "1229788643049209958",
+        "service": "Discord",
+        "baseUrl": "https://discord.com/users/",
+        "aliases": ["dc"]
+    }
+]

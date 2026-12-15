@@ -1,0 +1,21 @@
+{
+    "name": "iamw.ing",
+    "version": "0.2.2",
+    "description": "My personal site",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview"
+    },
+    "dependencies": {
+        "@astrojs/svelte": "^7.2.5",
+        "@material/material-color-utilities": "^0.4.0",
+        "astro": "^5.17.1",
+        "sass": "^1.97.3",
+        "svelte": "^5.49.1"
+    },
+    "devDependencies": {
+        "@astrojs/sitemap": "^3.7.0",
+        "typescript": "^5.9.3"
+    }
+}

@@ -1,0 +1,108 @@
+---
+import "@styles/global.css";
+import "@styles/themes.scss";
+
+import Sidebar from "@layouts/components/Sidebar.astro";
+import Footer from "@layouts/components/Footer.astro";
+
+export interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<title>{title}</title>
+		<meta name="description" content={description}/>
+		<meta name="theme-color" content="#be0037"/>
+		<link rel="icon" href="/favicon.png" />
+
+		<meta name="og:type" content="website" />
+		<meta name="og:title" content={title} />
+		<meta name="og:description" content={description} />
+		<meta name="og:url" content={Astro.url} />
+		<meta name="og:image" content="/favicon.png" />
+
+		<meta name="darkreader-lock" />
+		<link rel="preload stylesheet" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
+		<slot name="head" />
+	</head>
+	
+	<body>
+		<script is:raw>
+			console.log("%cTry running catppuccin()!", "font-size: 2em; background-color: #11111b; color: #cdd6f4; padding: 1em; border-radius: 1000px")
+
+            let theme = localStorage.getItem("theme");
+            if (!theme || !["light", "dark", "mocha", "latte"].includes(theme)) {
+                theme = window.matchMedia("(prefers-color-scheme: dark)")
+                    .matches
+                    ? "dark"
+                    : "light";
+            }
+            document.body.classList.add(theme);
+
+			function catppuccin() {
+				localStorage.setItem("theme", "mocha");
+				document.body.classList.add("mocha");
+    			document.body.classList.remove("dark", "light", "latte")
+			}
+        </script>
+		
+		<main>
+			<div class="sidebar">
+				<Sidebar>
+					<slot name="sidebar" slot="sidebar" />
+				</Sidebar>
+			</div>
+			
+			<div class="content">
+				<slot />
+				<Footer />
+			</div>
+		</main>
+	</body>
+</html>
+
+<style lang="css">
+	main {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+	}
+
+	.content {
+		display: flex;
+		width: 50em;
+		flex-direction: column;
+		gap: 2em;
+	}
+	
+	.sidebar {
+		margin-right: 4em;
+	}
+
+	@media screen and (max-width: 970px) {
+		main {
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.content {
+			width: 100%;
+		}
+
+		.sidebar {
+			margin-right: 0;
+			margin-bottom: 2em;
+			width: 100%;
+		}
+	}
+</style>

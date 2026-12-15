@@ -1,0 +1,38 @@
+---
+import Label from "@components/Label.astro";
+import ThemeToggle from "./ThemeToggle.svelte";
+
+import Sun from "@icons/sun.svg";
+import Moon from "@icons/moon.svg";
+---
+
+<footer>
+    <div class="copyright">
+        <Label>© 2026 daz</Label>
+        <a href="https://github.com/dazui-py" target="_blank">GitHub</a>
+    </div>
+
+    <ThemeToggle client:only="svelte">
+        <Sun color="var(--primary)" slot="toggled" />
+        <Moon color="var(--primary)" slot="untoggled" />
+    </ThemeToggle>
+</footer>
+
+<style>
+    footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .copyright {
+        display: flex;
+        flex-direction: column;
+        gap: .4em;
+    }
+
+    a {
+        font-size: 14px;
+    }
+</style>

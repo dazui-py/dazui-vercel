@@ -1,0 +1,56 @@
+---
+import Card from "@components/Card.astro";
+import Label from "@components/Label.astro";
+import SocialAccount from "@components/SocialAccount.astro";
+
+import Email from "@icons/email.svg";
+import GitHub from "@icons/social/github.svg";
+import Discord from "@icons/social/discord.svg";
+---
+
+<Card class="socials">
+    <Label class="label">Socials</Label>
+
+    <div class="content">
+        <SocialAccount url="https://github.com/dazui-py">
+            <GitHub /> @dazui-py
+        </SocialAccount>
+
+        <SocialAccount url="https://discord.com/users/1229788643049209958">
+            <Discord /> daz
+        </SocialAccount>
+
+        <SocialAccount url="mailto:dazuii@duck.com">
+            <Email /> dazuii@duck.com
+        </SocialAccount>
+    </div>
+</Card>
+
+<style lang="scss">
+    @media screen and (max-width: 970px) {
+        .socials {
+            width: min-content;
+            align-self: center;
+        }
+
+        .content {
+            display: flex;
+            gap: 3em;
+        }
+
+        .label {
+            display: none;
+        }
+	}
+
+    @media screen and (max-width: 450px) {
+        .socials {
+            width: stretch;
+        }
+
+        .content {
+            gap: 1.5em;
+            justify-content: space-around;
+        }
+    }
+</style>

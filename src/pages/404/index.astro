@@ -1,0 +1,44 @@
+---
+import Card from "@components/Card.astro";
+import Label from "@components/Label.astro";
+import Default from "@layouts/Default.astro";
+import NotFoundArt from "@assets/notfound.svg"
+---
+
+<Default title="daz - 404" description="Page not found">
+	<Card id="404">
+		<Label>404</Label>
+
+		<h1 class="notfound-header">Page not found.</h1>
+        <p>Maybe you'll find what you're looking for over on my <a href="/">home page</a>.</p>
+
+        <NotFoundArt class="notfound-art" />
+	</Card>
+</Default>
+
+<style>
+    h1 {
+        margin-bottom: 0;
+    }
+
+    .notfound-art {
+        color: var(--primary);
+        width: 100%;
+        height: min-content;
+        opacity: 0.4;
+    }
+</style>
+
+<script>
+    const messages = [
+        "Looking for something?",
+        "Page not found.",
+        "Are you lost?",
+        "Need a map?",
+        "Got turned around?",
+        "Wrong directions?"
+    ];
+
+    const header = document.querySelector(".notfound-header") as HTMLHeadingElement;
+    header.innerText = messages[Math.floor(Math.random() * messages.length)];
+</script>

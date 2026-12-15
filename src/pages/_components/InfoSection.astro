@@ -1,0 +1,47 @@
+---
+import InfoChip from "@components/InfoChip.astro";
+import Person from "@icons/person.svg";
+import Location from "@icons/location.svg";
+import Clock from "@icons/clock.svg";
+---
+
+<div class="info">
+    <InfoChip>
+        <Person slot="icon"/> She/Her
+    </InfoChip>
+
+    <InfoChip>
+        <Clock slot="icon"/> <div class="time"><span id="time"/></div>
+    </InfoChip>
+
+    <InfoChip>
+        <Location slot="icon"/> Portugal
+    </InfoChip>
+</div>
+
+<script>
+    (document.querySelector(".time") as HTMLDivElement)!.style.setProperty("display", "block");
+
+    function updateTime() {
+        var currentTime = new Date();
+        var timeString = currentTime.toLocaleString('en-US', { timeStyle: "short", timeZone: "Europe/Lisbon" });
+
+        document.getElementById("time")!.textContent = timeString;
+    }
+
+    setInterval(updateTime, 1000);
+    updateTime();
+</script>
+
+<style>
+    .info {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8em;
+		margin-top: 1em;
+	}
+
+    .time {
+        display: none;
+    }
+</style>

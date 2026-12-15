@@ -1,0 +1,72 @@
+---
+import Friends from './_components/Friends.astro';
+import Projects from './_components/Projects.astro';
+import InfoSection from './_components/InfoSection.astro';
+import ToolListCard from './_components/ToolListCard.astro';
+import NowPlayingCard from './_components/NowPlayingCard.astro';
+
+import Card from '@components/Card.astro';
+import Label from '@components/Label.astro';
+
+import Default from '@layouts/Default.astro';
+
+import avatar from '@assets/avatars/me.jpeg';
+---
+
+<Default title="daz - Home" description="15 year old developer into the exploiting community, mainly Roblox. I also design.">
+	<link rel="discord:component-embed" type="application/json" href={Astro.site + "embed/discord.json"} slot="head" />
+
+	<NowPlayingCard slot="sidebar" />
+
+	<Card id="about">
+		<Label>About</Label>
+
+		<div class="about-header">
+			<img src={avatar.src} alt="daz" width="80" height="80" />
+			<h1>Hello, I'm daz</h1>
+		</div>
+
+		<p>I'm a 15 yo developer into exploiting community, mainly Roblox, I also design.</p>
+
+		<InfoSection />
+	</Card>
+
+	<ToolListCard />
+
+	<div class="projects">
+		<Label>Projects</Label>
+		<Projects />
+	</div>
+
+	<Card id="friends">
+		<Label>Friends</Label>
+		<Friends />
+	</Card>
+</Default>
+
+<style>
+	.about-header {
+		display: flex;
+		align-items: center;
+		gap: 1em;
+		margin: 0.8em 0;
+	}
+
+	.about-header img {
+		width: 5em;
+		height: 5em;
+		border-radius: 50%;
+		object-fit: cover;
+		flex: none;
+	}
+
+	.projects {
+		display: flex;
+		flex-direction: column;
+		gap: 1em;
+	}
+
+	h1 {
+		margin: 0;
+	}
+</style>
